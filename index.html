@@ -2159,7 +2159,7 @@ function cbSeason(){
 function cbPoll(t){ return S.cb.rank&&(S.cb.rank.rankings||[]).filter(function(r){ return r.type===t; })[0]; }
 /* check round 1: the poll feed only carries each team's record on poll day (0-0 in the preseason poll), so the current
    record is read from the conference standings of the leagues the ranked teams play in; a team not found shows a dash */
-var CB_POLL_CONFS=['8','23','7','2','4','29'];   // Big 12, SEC, Big Ten, ACC, Big East, WCC
+var CB_POLL_CONFS=['8','23','7','2','4','29','62'];   // Big 12, SEC, Big Ten, ACC, Big East, WCC; gaps-1129: American (62), Memphis was ranked 24th with a dash
 function cbCurRec(){ var m={}; CB_POLL_CONFS.forEach(function(g){ cbLoadStand(g); if(S.cb.stand[g])cbConfRows(S.cb.stand[g]).forEach(function(r){ m[r.id]=r.ov; }); }); return m; }
 function cbPollName(p,t){
   var wk=S.cb.rank&&S.cb.rank.latestWeek&&S.cb.rank.latestWeek.displayValue||'';
